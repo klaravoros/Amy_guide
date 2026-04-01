@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amy's Care Guide 🐾</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;1,300&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #C2DAB8;
+    --warm: #EDE0C8;
+    --terracotta: #C4633A;
+    --rust: #A84C2A;
+    --forest: #3B5E45;
+    --sage: #7A9E82;
+    --charcoal: #2D2A26;
+    --gold: #D4A84B;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    position: relative;
+  }
+
+  .paw-stamp {
+    font-size: 3.5rem;
+    display: block;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 8vw, 4.5rem);
+    font-weight: 700;
+    color: var(--terracotta);
+    line-height: 1;
+    margin: 0.4rem 0 0.2rem;
+    letter-spacing: -1px;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--rust);
+  }
+
+  .header .subtitle {
+    font-size: 1rem;
+    color: var(--forest);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 0.6rem;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 2rem 0;
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  /* CARDS */
+  .section {
+    background: white;
+    border-radius: 20px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.2rem;
+    border: 1.5px solid var(--warm);
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px; height: 100%;
+    background: var(--terracotta);
+    border-radius: 20px 0 0 20px;
+  }
+
+  .section.green::before { background: var(--forest); }
+  .section.gold::before { background: var(--gold); }
+  .section.sage::before { background: var(--sage); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+
+  .icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+
+  /* LIST ITEMS */
+  ul.items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  ul.items li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.97rem;
+    line-height: 1.5;
+  }
+
+  ul.items li .bullet {
+    color: var(--terracotta);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .section.green ul.items li .bullet { color: var(--forest); }
+  .section.gold ul.items li .bullet { color: var(--gold); }
+  .section.sage ul.items li .bullet { color: var(--sage); }
+
+  .highlight {
+    background: var(--warm);
+    border-radius: 6px;
+    padding: 0.1rem 0.45rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* MEAL BOX */
+  .meal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+  }
+
+  .meal-card {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid var(--warm);
+  }
+
+  .meal-card .time {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    font-weight: 600;
+  }
+
+  .meal-card .amount {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--terracotta);
+    line-height: 1.1;
+    margin: 0.3rem 0;
+  }
+
+  .meal-card .unit {
+    font-size: 0.82rem;
+    color: #888;
+  }
+
+  /* SCHEDULE TIMELINE */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 0.3rem;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 0.8rem;
+    align-items: start;
+  }
+
+  .time-badge {
+    background: var(--forest);
+    color: white;
+    border-radius: 8px;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+
+  .timeline-item.afternoon .time-badge { background: var(--terracotta); }
+
+  .timeline-desc {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    padding-top: 0.25rem;
+    color: var(--charcoal);
+  }
+
+  /* CAFE CARDS */
+  .cafe-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-top: 0.3rem;
+  }
+
+  .cafe-card {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--warm);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .cafe-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .cafe-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--charcoal);
+  }
+
+  .cafe-desc {
+    font-size: 0.87rem;
+    color: #666;
+    margin-top: 0.2rem;
+    line-height: 1.4;
+  }
+
+  .cafe-tag {
+    display: inline-block;
+    background: var(--forest);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+    margin-top: 0.4rem;
+  }
+  .cafe-card:nth-child(2) .cafe-tag { background: var(--terracotta); }
+
+  a.cafe-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  a.cafe-link:hover, a.cafe-link:active {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+  }
+  .map-hint {
+    display: inline-block;
+    margin-top: 0.35rem;
+    margin-left: 0.4rem;
+    font-size: 0.72rem;
+    color: var(--forest);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* FOOTER NOTE */
+  .footer-note {
+    text-align: center;
+    margin-top: 2.5rem;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--terracotta);
+    opacity: 0.85;
+  }
+
+  /* stagger animation */
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <span class="paw-stamp">🐾</span>
+    <h1>Amy's<br><em>Care Guide</em></h1>
+    <p class="subtitle">Everything you need to know ✨</p>
+  </div>
+
+  <div class="divider">🦴</div>
+
+  <!-- FEEDING -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">🍽️</span>
+      <span class="section-title">Feeding</span>
+    </div>
+    <div class="meal-grid">
+      <div class="meal-card">
+        <div class="time">Morning</div>
+        <div class="amount">1½</div>
+        <div class="unit">cups of food</div>
+      </div>
+      <div class="meal-card">
+        <div class="time">Evening</div>
+        <div class="amount">1½</div>
+        <div class="unit">cups of food</div>
+      </div>
+    </div>
+    <ul class="items" style="margin-top:1rem;">
+      <li><span class="bullet">▸</span><span>Her food is in the <span class="highlight">white container</span> in the toilet</span></li>
+      <li><span class="bullet">▸</span><span>Treats = dry meat, in the <span class="highlight">box on the shoe rack</span></span></li>
+    </ul>
+  </div>
+
+  <!-- WHERE THINGS ARE -->
+  <div class="section gold">
+    <div class="section-header">
+      <span class="icon">📦</span>
+      <span class="section-title">Where Things Are</span>
+    </div>
+    <ul class="items">
+      <li><span class="bullet">▸</span><span><span class="highlight">Shoe rack:</span> leash, poo bags, treats</span></li>
+      <li><span class="bullet">▸</span><span><span class="highlight">Behind the door:</span> throwing toy</span></li>
+      <li><span class="bullet">▸</span><span><span class="highlight">Outside:</span> yellow water bowl for garden walks</span></li>
+      <li><span class="bullet">▸</span><span><span class="highlight">Red towel</span> for wiping her paws when it's wet outside 🐾</span></li>
+    </ul>
+  </div>
+
+  <!-- DAILY SCHEDULE -->
+  <div class="section green">
+    <div class="section-header">
+      <span class="icon">🕗</span>
+      <span class="section-title">Daily Routine</span>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time-badge">8:00–9:00<br>Morning</div>
+        <div class="timeline-desc">Best time for a walk! A few minutes in the garden is fine so she can go to the toilet. 🌿</div>
+      </div>
+      <div class="timeline-item afternoon">
+        <div class="time-badge">Afternoon</div>
+        <div class="timeline-desc">Throw the ball in the garden, or go for a walk. Fill the <strong>yellow bowl</strong> with water when playing outside. 🎾</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GARDEN -->
+  <div class="section sage">
+    <div class="section-header">
+      <span class="icon">🌳</span>
+      <span class="section-title">The Garden</span>
+    </div>
+    <ul class="items">
+      <li><span class="bullet">▸</span><span>The sitting area <strong>next to the blue sandbox</strong> belongs to our house — feel free to have a tea or coffee there ☕</span></li>
+    </ul>
+  </div>
+
+  <!-- LEAVING & ARRIVAL -->
+  <div class="section gold">
+    <div class="section-header">
+      <span class="icon">🚗</span>
+      <span class="section-title">Leaving Time — Thursday</span>
+    </div>
+    <ul class="items">
+      <li><span class="bullet">▸</span><span>We leave <strong>Thursday morning</strong></span></li>
+      <li><span class="bullet">▸</span><span>Neighbour <span class="highlight">Kristýna</span> will walk Amy around noon</span></li>
+      <li><span class="bullet">▸</span><span>You can arrive any time <strong>till 7 pm</strong> — Amy will be fine 🐾</span></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">🏠</span>
+      <span class="section-title">Arrival Day — Sunday</span>
+    </div>
+    <ul class="items">
+      <li><span class="bullet">▸</span><span>We arrive <strong>Sunday around 5:30 pm</strong></span></li>
+      <li><span class="bullet">▸</span><span>Last toilet around <span class="highlight">10:00 am</span> is fine if you want to leave early</span></li>
+      <li><span class="bullet">▸</span><span>⚠️ <strong>Don't throw the ball</strong> before leaving — she drinks a lot after!</span></li>
+      <li><span class="bullet">▸</span><span>Please leave <strong>keys on the table</strong> and close the doors</span></li>
+    </ul>
+  </div>
+
+  <!-- RECOMMENDATIONS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">⭐</span>
+      <span class="section-title">Recommendations</span>
+    </div>
+    <div class="cafe-cards">
+      <a href="https://share.google/G6V9J5SpVLCQN9qG4" target="_blank" class="cafe-card cafe-link">
+        <div class="cafe-icon">🌲</div>
+        <div>
+          <div class="cafe-name">Kavárna Cibulka</div>
+          <div class="cafe-desc">A lovely longer walk through the forest — great as a destination or finishing point. Perfect for an adventure day with Amy!</div>
+          <span class="cafe-tag">Long walk</span>
+          <span class="map-hint">📍 Open in Maps</span>
+        </div>
+      </a>
+      <a href="https://share.google/5iFTbWE8LpMVBQakE" target="_blank" class="cafe-card cafe-link">
+        <div class="cafe-icon">🫖</div>
+        <div>
+          <div class="cafe-name">Bread Society</div>
+          <div class="cafe-desc">Small, cosy café nearby — great for a good coffee and something sweet. Just 10 minutes walk!</div>
+          <span class="cafe-tag">10 min walk</span>
+          <span class="map-hint">📍 Open in Maps</span>
+        </div>
+      </a>
+      <a href="https://prestoitaliano.cz/" target="_blank" class="cafe-card cafe-link">
+        <div class="cafe-icon">🍕</div>
+        <div>
+          <div class="cafe-name">Presto Italiano</div>
+          <div class="cafe-desc">Our favourite pizza delivery — highly recommended for a cosy evening in!</div>
+          <span class="cafe-tag">Pizza delivery</span>
+          <span class="map-hint">🔗 Order online</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Thank you for taking care of our girl 🐶❤️<br>She's in the best paws!
+  </div>
+
+</div>
+</body>
+</html>
